@@ -1,8 +1,6 @@
 # Redis Assignment - E-commerce Cache Layer
 
-# ----------------------------------------
 # Task 1. String Operations
-# ----------------------------------------
 SET product:1:name "Wireless Mouse"
 SET product:1:price "29.99"
 SET product:1:category "Electronics"
@@ -11,15 +9,11 @@ GET product:1:name
 GET product:1:price
 GET product:1:category
 
-# ----------------------------------------
 # Task 2. Hash Operations
-# ----------------------------------------
 HSET product:2 name "Mechanical Keyboard" price "79.99" category "Electronics" stock "25"
 HGETALL product:2
 
-# ----------------------------------------
 # Task 3. List Operations
-# ----------------------------------------
 DEL recent_orders
 RPUSH recent_orders order:1001 order:1002 order:1003 order:1004 order:1005 order:1006 order:1007 order:1008 order:1009 order:1010
 
@@ -29,9 +23,7 @@ LRANGE recent_orders 0 -1
 # Display latest 3 orders
 LRANGE recent_orders -3 -1
 
-# ----------------------------------------
 # Task 4. Set Operations
-# ----------------------------------------
 DEL product_tags
 SADD product_tags electronics wireless bluetooth ergonomic gaming office usb rechargeable
 
@@ -45,9 +37,7 @@ SMEMBERS product_tags
 SISMEMBER product_tags wireless
 SISMEMBER product_tags waterproof
 
-# ----------------------------------------
 # Task 5. Expiration (TTL)
-# ----------------------------------------
 SET featured_product "product:2"
 EXPIRE featured_product 60
 TTL featured_product
@@ -57,17 +47,13 @@ GET featured_product
 TTL featured_product
 GET featured_product
 
-# ----------------------------------------
 # Task 6. Cache Simulation
-# ----------------------------------------
 SET cache:product:1001 '{"id":1001,"name":"Noise Cancelling Headphones","price":199.99,"category":"Electronics","stock":12}'
 EXPIRE cache:product:1001 120
 GET cache:product:1001
 TTL cache:product:1001
 
-# ----------------------------------------
 # Bonus. Sorted Set Leaderboard
-# ----------------------------------------
 DEL sales_leaderboard
 ZADD sales_leaderboard 340 product:101 275 product:102 510 product:103 190 product:104 430 product:105
 
